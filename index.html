@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 K-Shorts Trending Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">🎬 K-Shorts Trending Hub</h1>
+                <p class="subtitle">한국에서 가장 인기 있는 쇼츠 영상 TOP 10</p>
+                <div class="theme-toggle">
+                    <button id="themeToggle" class="theme-btn" aria-label="다크모드 토글">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="loading-container hidden">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">인기 쇼츠를 불러오는 중...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-container hidden">
+                    <div class="error-icon">⚠️</div>
+                    <h3 class="error-title">영상을 불러올 수 없습니다</h3>
+                    <p class="error-text">API 키를 확인하거나 잠시 후 다시 시도해주세요.</p>
+                    <button id="retryBtn" class="retry-btn">다시 시도</button>
+                </div>
+
+                <!-- Videos Grid -->
+                <div id="videosGrid" class="videos-grid hidden">
+                    <!-- Video cards will be dynamically inserted here -->
+                </div>
+
+                <!-- API Key Input (for development) -->
+                <div id="apiKeySection" class="api-key-section">
+                    <div class="api-key-container">
+                        <h3>YouTube Data API 키를 입력하세요</h3>
+                        <p>Google Cloud Console에서 발급받은 API 키를 입력해주세요.</p>
+                        <div class="input-group">
+                            <input type="text" id="apiKeyInput" placeholder="API 키를 입력하세요" class="api-key-input">
+                            <button id="saveApiKey" class="save-btn">저장</button>
+                        </div>
+                        <div class="api-help">
+                            <p><strong>API 키 발급 방법:</strong></p>
+                            <ol>
+                                <li>Google Cloud Console에 접속</li>
+                                <li>YouTube Data API v3 활성화</li>
+                                <li>API 키 생성</li>
+                                <li>브라우저 제한 설정 (선택사항)</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 K-Shorts Trending Hub. YouTube Data API v3를 사용합니다.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
